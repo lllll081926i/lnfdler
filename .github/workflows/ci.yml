@@ -25,9 +25,10 @@ jobs:
           cache: true
 
       - name: Check formatting
+        if: matrix.os == 'ubuntu-latest'
         shell: bash
         run: |
-          unformatted=$(gofmt -l cmd internal)
+          unformatted=$(gofmt -l tools cmd internal)
           if [ -n "$unformatted" ]; then
             echo "Files not formatted:"
             echo "$unformatted"

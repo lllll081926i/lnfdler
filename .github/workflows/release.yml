@@ -88,30 +88,21 @@ jobs:
             go build -trimpath -ldflags "-s -w" -o "stage/lnfdler" ./cmd/lnfdler
             go build -trimpath -ldflags "${{ matrix.gui_ldflags }}" -o "$APP/MacOS/lnfdler-gui" ./cmd/lnfdler-gui
             cp assets/lnfdler.icns "$APP/Resources/lnfdler.icns"
-            cat > "$APP/Info.plist" << 'EOF'
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0">
-<dict>
-  <key>CFBundleName</key>
-  <string>轻之国度</string>
-  <key>CFBundleDisplayName</key>
-  <string>轻之国度</string>
-  <key>CFBundleIdentifier</key>
-  <string>fun.lightnovel.lnfdler</string>
-  <key>CFBundleVersion</key>
-  <string>1.0</string>
-  <key>CFBundlePackageType</key>
-  <string>APPL</string>
-  <key>CFBundleExecutable</key>
-  <string>lnfdler-gui</string>
-  <key>CFBundleIconFile</key>
-  <string>lnfdler</string>
-  <key>NSHighResolutionCapable</key>
-  <true/>
-</dict>
-</plist>
-EOF
+            printf '%s\n' \
+              '<?xml version="1.0" encoding="UTF-8"?>' \
+              '<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">' \
+              '<plist version="1.0">' \
+              '<dict>' \
+              '  <key>CFBundleName</key><string>轻之国度</string>' \
+              '  <key>CFBundleDisplayName</key><string>轻之国度</string>' \
+              '  <key>CFBundleIdentifier</key><string>fun.lightnovel.lnfdler</string>' \
+              '  <key>CFBundleVersion</key><string>1.0</string>' \
+              '  <key>CFBundlePackageType</key><string>APPL</string>' \
+              '  <key>CFBundleExecutable</key><string>lnfdler-gui</string>' \
+              '  <key>CFBundleIconFile</key><string>lnfdler</string>' \
+              '  <key>NSHighResolutionCapable</key><true/>' \
+              '</dict>' \
+              '</plist>' > "$APP/Info.plist"
           else
             go build -trimpath -ldflags "-s -w" -o "stage/lnfdler${{ matrix.ext }}" ./cmd/lnfdler
             go build -trimpath -ldflags "${{ matrix.gui_ldflags }}" -o "stage/lnfdler-gui${{ matrix.ext }}" ./cmd/lnfdler-gui
