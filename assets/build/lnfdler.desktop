@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=轻之国度
+Name[en]=lnfdler
+GenericName=Light Novel Client
+Comment=浏览、下载、阅读轻之国度，并导出 EPUB
+Exec=lnfdler-gui
+Icon=lnfdler
+Terminal=false
+Categories=Network;FileTransfer;Viewer;
+Keywords=lightnovel;epub;reader;
+StartupWMClass=lnfdler

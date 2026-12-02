@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <!-- 深邃暮夜靛蓝底色渐变 -->
+    <linearGradient id="bgGrad" x1="48" y1="36" x2="464" y2="476" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1E2B58"/>
+      <stop offset=".5" stop-color="#151E3F"/>
+      <stop offset="1" stop-color="#0D1329"/>
+    </linearGradient>
+    <!-- 顶部氛围光晕 -->
+    <radialGradient id="auraGrad" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse"
+      gradientTransform="translate(256 196) rotate(90) scale(230)">
+      <stop offset="0" stop-color="#3B82F6" stop-opacity=".34"/>
+      <stop offset=".55" stop-color="#6366F1" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#0F172A" stop-opacity="0"/>
+    </radialGradient>
+    <!-- 内描边高光 -->
+    <linearGradient id="rimGrad" x1="256" y1="24" x2="256" y2="488" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".28"/>
+      <stop offset=".5" stop-color="#FFFFFF" stop-opacity=".07"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".14"/>
+    </linearGradient>
+    <!-- 书壳封面底板 -->
+    <linearGradient id="coverGrad" x1="112" y1="168" x2="400" y2="396" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#25356B"/>
+      <stop offset="1" stop-color="#131C3D"/>
+    </linearGradient>
+    <!-- 左页纸张 -->
+    <linearGradient id="leftPage" x1="138" y1="146" x2="256" y2="372" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".75" stop-color="#F1F5FF"/>
+      <stop offset="1" stop-color="#DCE7FA"/>
+    </linearGradient>
+    <!-- 右页纸张 -->
+    <linearGradient id="rightPage" x1="256" y1="146" x2="374" y2="372" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ECF2FE"/>
+      <stop offset=".7" stop-color="#D7E4FB"/>
+      <stop offset="1" stop-color="#C0D3F5"/>
+    </linearGradient>
+    <!-- 珊瑚琥珀书签丝带 -->
+    <linearGradient id="ribbonGrad" x1="316" y1="126" x2="346" y2="238" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FB7185"/>
+      <stop offset="1" stop-color="#E11D48"/>
+    </linearGradient>
+    <!-- 星光渐变 -->
+    <linearGradient id="starGrad" x1="372" y1="74" x2="416" y2="146" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FEF08A"/>
+      <stop offset="1" stop-color="#F59E0B"/>
+    </linearGradient>
+    <filter id="bookShadow" x="-18%" y="-18%" width="136%" height="142%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#050814" flood-opacity=".55"/>
+    </filter>
+    <filter id="pageShadow" x="-12%" y="-12%" width="124%" height="128%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#0B132B" flood-opacity=".28"/>
+    </filter>
+    <filter id="starGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="0" stdDeviation="8" flood-color="#FDE047" flood-opacity=".65"/>
+    </filter>
+  </defs>
+
+  <!-- Squircle 主底 -->
+  <rect x="24" y="24" width="464" height="464" rx="112" fill="url(#bgGrad)"/>
+  <rect x="24" y="24" width="464" height="464" rx="112" fill="url(#auraGrad)"/>
+  <rect x="25" y="25" width="462" height="462" rx="111" stroke="url(#rimGrad)" stroke-width="2"/>
+
+  <!-- 展开的轻小说主体 -->
+  <g filter="url(#bookShadow)">
+    <!-- 精装硬壳封面底座 -->
+    <path d="M114 176C114 166.059 122.059 158 132 158H232C242.5 158 250.5 162.5 256 168C261.5 162.5 269.5 158 280 158H380C389.941 158 398 166.059 398 176V368C398 377.941 389.941 386 380 386H278C269.5 386 261.5 389.5 256 394C250.5 389.5 242.5 386 234 386H132C122.059 386 114 377.941 114 368V176Z" fill="url(#coverGrad)" stroke="#4F6AC7" stroke-opacity=".35" stroke-width="2"/>
+
+    <!-- 纸页层 -->
+    <g filter="url(#pageShadow)">
+      <!-- 左页（微弧立体透视） -->
+      <path d="M256 164C226 141 180 135 138 145C133.582 146.052 130 150.008 130 154.551V350.5C130 356.2 135.2 360.4 140.8 359.1C181 349.8 224 355.5 256 376V164Z" fill="url(#leftPage)"/>
+      <!-- 右页 -->
+      <path d="M256 164C286 141 332 135 374 145C378.418 146.052 382 150.008 382 154.551V350.5C382 356.2 376.8 360.4 371.2 359.1C331 349.8 288 355.5 256 376V164Z" fill="url(#rightPage)"/>
+      <!-- 中脊高光与折痕 -->
+      <path d="M256 164V376" stroke="#93B2E8" stroke-width="3" stroke-linecap="round"/>
+      <path d="M253 165V374" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="2" stroke-linecap="round"/>
+    </g>
+
+    <!-- 精致的排版文本线 -->
+    <g stroke="#64748B" stroke-opacity=".30" stroke-width="6" stroke-linecap="round">
+      <path d="M158 196H226"/>
+      <path d="M158 222H214"/>
+      <path d="M158 248H228"/>
+      <path d="M158 274H202"/>
+      <path d="M158 300H218"/>
+    </g>
+    <g stroke="#475569" stroke-opacity=".24" stroke-width="6" stroke-linecap="round">
+      <path d="M284 232H352"/>
+      <path d="M284 258H338"/>
+      <path d="M284 284H348"/>
+      <path d="M284 310H324"/>
+    </g>
+
+    <!-- 书签丝带 -->
+    <path d="M318 134H346V214L332 200L318 214V134Z" fill="url(#ribbonGrad)"/>
+    <path d="M323 136V203" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- 「轻」之星光徽记 -->
+  <g filter="url(#starGlow)">
+    <path d="M388 86C388 106 394 112 414 112C394 112 388 118 388 138C388 118 382 112 362 112C382 112 388 106 388 86Z" fill="url(#starGrad)"/>
+  </g>
+</svg>

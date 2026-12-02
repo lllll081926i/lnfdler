@@ -1,0 +1,23 @@
+# 构建产物与临时输出
+/dist/
+/bin/
+/out/
+*.exe
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# 本地运行数据目录（含账号密钥、缓存与导出 EPUB）
+/data/
+data/
+
+# 系统与编辑器文件
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+*.tmp
