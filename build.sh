@@ -15,6 +15,9 @@ mkdir -p "$OUT"
 VERSION=$(git describe --tags --always --dirty 2>/dev/null || echo dev)
 LDFLAGS="-s -w"
 
+echo "== 生成 Windows 图标资源 (.syso) 与 macOS .icns =="
+go run ./tools/mksyso
+
 echo "== 本机 Linux（amd64）=="
 go build -trimpath -ldflags "$LDFLAGS" -o "$OUT/lnfdler" ./cmd/lnfdler
 go build -trimpath -ldflags "$LDFLAGS" -o "$OUT/lnfdler-gui" ./cmd/lnfdler-gui
