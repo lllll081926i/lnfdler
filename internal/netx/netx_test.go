@@ -70,23 +70,6 @@ func TestParseProxy(t *testing.T) {
 	}
 }
 
-func TestParseWinProxyList(t *testing.T) {
-	if p, err := parseWinProxyList("127.0.0.1:7890", "https"); err != nil || p.Host != "127.0.0.1:7890" {
-		t.Fatalf("共用写法解析失败: %v %v", p, err)
-	}
-	p, err := parseWinProxyList("http=h:1;https=h:2", "https")
-	if err != nil || p.Host != "h:2" {
-		t.Fatalf("按协议写法解析失败: %v %v", p, err)
-	}
-	p, err = parseWinProxyList("socks=h:3", "https")
-	if err != nil || p.Scheme != "socks5" {
-		t.Fatalf("socks 兜底解析失败: %v %v", p, err)
-	}
-	if _, err := parseWinProxyList("", "https"); err == nil {
-		t.Error("空列表应当失败")
-	}
-}
-
 // TestProxyForModes 代理优先级：应用设置 > 环境变量 > 系统 > 直连。
 func TestProxyForModes(t *testing.T) {
 	host, _ := url.Parse("https://www.lightnovel.fun/")

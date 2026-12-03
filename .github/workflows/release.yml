@@ -25,6 +25,14 @@ jobs:
           go-version-file: go.mod
           cache: true
       - run: go vet ./...
+      - name: Go vet (cross-platform)
+        env:
+          CGO_ENABLED: "0"
+        run: |
+          for target in linux/amd64 darwin/arm64 windows/amd64; do
+            GOOS=${target%/*} GOARCH=${target#*/} go vet ./... || exit 1
+            echo "vet ${target} ok"
+          done
       - run: go test -count=1 ./...
 
   package:

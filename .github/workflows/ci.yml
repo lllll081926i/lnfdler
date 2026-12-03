@@ -38,6 +38,18 @@ jobs:
       - name: Go vet
         run: go vet ./...
 
+      # 本地开发常见 Windows，构建标签差异（如 system_windows.go）会掩盖
+      # 其它平台未定义符号的问题，因此额外对三平台交叉 vet 一次。
+      - name: Go vet (cross-platform)
+        if: matrix.os == 'ubuntu-latest'
+        env:
+          CGO_ENABLED: "0"
+        run: |
+          for target in linux/amd64 darwin/arm64 windows/amd64; do
+            GOOS=${target%/*} GOARCH=${target#*/} go vet ./... || exit 1
+            echo "vet ${target} ok"
+          done
+
       - name: Go test
         run: go test -count=1 ./...
 
