@@ -139,6 +139,13 @@ func (a *App) settingsView(c *ui.Context, p pal) {
 							})
 						})
 
+						// ── 网络与代理 ──
+						form.Group(c, f, form.GroupProps{
+							Title: "网络与代理", Icon: lucide.Wifi(), Fixed: true,
+						}, func() {
+							a.networkForm(c, f, p)
+						})
+
 						// ── 阅读排版 ──
 						form.Group(c, f, form.GroupProps{
 							Title: "阅读排版", Icon: lucide.BookOpen(), Fixed: true,

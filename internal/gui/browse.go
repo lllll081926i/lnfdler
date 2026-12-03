@@ -85,11 +85,23 @@ func (a *App) browseView(c *ui.Context, p pal) {
 					Title:    "目录加载失败",
 					SubTitle: a.errMsg,
 					Extra: func() {
-						if iconButton(c, lucide.RefreshCw(), "重试", action.ButtonProps{
-							Variant: action.Primary,
-						}).Clicked() {
-							a.search(a.page)
-						}
+						ui.Column(c).Gap(sp2).AlignItems(ui.Center).Children(func() {
+							ui.Row(c).Gap(sp2).AlignItems(ui.Center).Children(func() {
+								if iconButton(c, lucide.RefreshCw(), "重试", action.ButtonProps{
+									Variant: action.Primary,
+								}).Clicked() {
+									a.search(a.page)
+								}
+								if iconButton(c, lucide.Wifi(), "网络设置", action.ButtonProps{
+									Variant: action.Default,
+								}).Clicked() {
+									a.navTo(RouteSettings)
+									a.probeNet()
+								}
+							})
+							ui.Text(c, "站点直连会被 Cloudflare 重置，请确认代理软件的系统代理已开启。").
+								FontSize(11.5).TextColor(p.faint()).Center()
+						})
 					},
 				})
 			case len(a.results) == 0 && a.searched:

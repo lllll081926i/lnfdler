@@ -188,6 +188,11 @@ type App struct {
 	toastAt       time.Time
 	toastKind     int
 	pendingToasts []toastNotice
+
+	// ---- 网络与代理 ----
+	proxyModeIdx int    // Segmented 持久下标
+	netStatus    string // 当前链路与自检结果
+	netProbing   bool
 }
 
 // Job 一个下载/导出任务。
@@ -251,6 +256,7 @@ func New() *App {
 		msgPage:    1,
 	}
 	app.syncSegmentedIndices()
+	app.netStatus = "点击「测试连接」检查当前代理链路"
 	return app
 }
 
@@ -885,6 +891,12 @@ func (a *App) syncSegmentedIndices() {
 	for i, th := range []string{"light", "warm", "sepia", "green", "dark"} {
 		if a.set.ReaderTheme == th {
 			a.readerThemeIdx = i
+			break
+		}
+	}
+	for i, m := range proxyModes {
+		if a.set.ProxyMode == m.key {
+			a.proxyModeIdx = i
 			break
 		}
 	}

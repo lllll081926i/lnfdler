@@ -79,7 +79,7 @@ lnfdler export <bookId> [卷号...] [-o 输出目录] [--volume-split] [--skip-i
 
 ### 方式三：本地从源码构建
 
-要求 **Go 1.26+**（三平台均纯 Go 构建，无需 C/C++ 工具链或 CGO）：
+要求 **Go 1.27+**（三平台均纯 Go 构建，无需 C/C++ 工具链或 CGO）：
 
 ```powershell
 # Windows (PowerShell)
@@ -96,6 +96,32 @@ lnfdler export <bookId> [卷号...] [-o 输出目录] [--volume-split] [--skip-i
 go vet ./...
 go test -count=1 ./...
 ```
+
+---
+
+## 网络与代理
+
+站点 `www.lightnovel.fun` 部署在 Cloudflare 后面，**直连其 IP 会在 TLS 握手中途被重置**
+（`wsarecv: An existing connection was forcibly closed`）。程序必须经代理访问站点。
+
+代理解析顺序（显式优先）：
+
+| 优先级 | 来源 | 说明 |
+|---|---|---|
+| 1 | 应用内设置 | 「偏好设置 → 网络与代理」，可选自动 / 自定义 / 直连 |
+| 2 | 环境变量 | `HTTPS_PROXY` / `ALL_PROXY`，`NO_PROXY` 为排除表 |
+| 3 | Windows 系统代理 | Internet 选项（`ProxyEnable` + `ProxyServer` + `ProxyOverride`），即浏览器实际使用的那份 |
+| 4 | 直连 | 以上皆无时 |
+
+因此**只要代理软件打开了「系统代理」开关就能连通**，不需要设置任何环境变量，
+也不需要开启 TUN 虚拟网卡。
+
+设置页的「当前链路」会显示本次请求实际使用的代理，并提供「测试连接」自检；
+目录加载失败时可直接点「网络设置」跳转排查。
+
+> 早期版本只读 `http.ProxyFromEnvironment`，而该函数在 `HTTPS_PROXY` 未设置时
+> 恒返回直连（`NO_PROXY` 只负责排除、不会帮忙找代理），导致必须开 TUN 才能用。
+> v1.0.3 起改为读取系统代理设置。
 
 ---
 

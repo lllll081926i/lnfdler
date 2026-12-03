@@ -177,6 +177,10 @@ type Settings struct {
 	LastWork string `json:"lastWork"`
 	// LastSort 上次排序
 	LastSort string `json:"lastSort"`
+	// ProxyMode 代理模式：auto（环境变量/系统代理）/ direct（强制直连）/ custom（自定义）
+	ProxyMode string `json:"proxyMode"`
+	// ProxyURL 自定义代理地址，形如 http://127.0.0.1:7890 或 socks5://127.0.0.1:1080
+	ProxyURL string `json:"proxyURL"`
 }
 
 const settingsFile = "settings.json"
@@ -202,6 +206,7 @@ func Defaults() Settings {
 		NoIndent:    false,
 		LastWork:    "lightnovel",
 		LastSort:    "relevance",
+		ProxyMode:   "auto",
 	}
 }
 
@@ -244,16 +249,24 @@ func GetSettings() Settings {
 	if s.SidePadding < 12 || s.SidePadding > 100 {
 		s.SidePadding = 28
 	}
+	switch s.ProxyMode {
+	case "direct", "custom":
+	default:
+		s.ProxyMode = "auto"
+	}
 	setVal = &s
+	// 启动时要把已保存的代理设置装载进传输层，否则首次请求可能走错路径。
+	applyProxy(s)
 	return s
 }
 
-// PutSettings 保存设置。
+// PutSettings 保存设置，并把代理配置同步给传输层。
 func PutSettings(s Settings) {
 	setMu.Lock()
 	defer setMu.Unlock()
 	setVal = &s
 	_ = Save(settingsFile, s)
+	applyProxy(s)
 }
 
 // UpdateSettings 就地改。
